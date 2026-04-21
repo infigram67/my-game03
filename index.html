@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Мировые Державы — Политическая Стратегия</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== INTRO SCREEN ========== -->
+<div id="screen-intro" class="screen active">
+  <div class="intro-bg"></div>
+  <div class="intro-content">
+    <div class="intro-emblem">⚔</div>
+    <h1 class="intro-title">МИРОВЫЕ ДЕРЖАВЫ</h1>
+    <p class="intro-subtitle">Политическая стратегия · 1914 — наши дни</p>
+    <p class="intro-desc">Вы стоите на пороге истории. Выберите свою державу и измените ход событий.</p>
+    <button class="btn-main" onclick="showScreen('screen-select')">НАЧАТЬ ИГРУ</button>
+  </div>
+</div>
+
+<!-- ========== COUNTRY SELECT ========== -->
+<div id="screen-select" class="screen">
+  <div class="select-bg"></div>
+  <div class="select-content">
+    <h2 class="select-title">ВЫБЕРИТЕ ДЕРЖАВУ</h2>
+    <p class="select-sub">Каждая страна имеет уникальное начало, политиков и судьбу</p>
+    <div class="countries-grid">
+
+      <div class="country-card" onclick="selectCountry('germany')">
+        <div class="country-flag flag-de">🇩🇪</div>
+        <div class="country-name">ГЕРМАНИЯ</div>
+        <div class="country-era">Веймарская республика → III Рейх → ФРГ</div>
+        <div class="country-desc">Путь от поражения в Первой мировой до сверхдержавы Европы. Справитесь ли вы с экономическим кризисом и ростом радикализма?</div>
+        <div class="country-stats">
+          <span>🏭 Промышленность: 65</span>
+          <span>⚔ Армия: 40</span>
+          <span>💰 Казна: 30</span>
+        </div>
+        <button class="btn-select">ВЫБРАТЬ</button>
+      </div>
+
+      <div class="country-card" onclick="selectCountry('ussr')">
+        <div class="country-flag flag-su">☭</div>
+        <div class="country-name">СССР</div>
+        <div class="country-era">Революция → Сталин → Хрущёв → Брежнев → Распад</div>
+        <div class="country-desc">Молодое советское государство в окружении врагов. Индустриализация, коллективизация, и противостояние с капиталистическим миром.</div>
+        <div class="country-stats">
+          <span>🏭 Промышленность: 30</span>
+          <span>⚔ Армия: 55</span>
+          <span>💰 Казна: 40</span>
+        </div>
+        <button class="btn-select">ВЫБРАТЬ</button>
+      </div>
+
+      <div class="country-card" onclick="selectCountry('usa')">
+        <div class="country-flag flag-us">🇺🇸</div>
+        <div class="country-name">США</div>
+        <div class="country-era">Изоляционизм → Мировая держава → Холодная война</div>
+        <div class="country-desc">Великая депрессия, нейтралитет, а затем выход на мировую арену. Станьте лидером свободного мира — или потеряете всё.</div>
+        <div class="country-stats">
+          <span>🏭 Промышленность: 80</span>
+          <span>⚔ Армия: 50</span>
+          <span>💰 Казна: 70</span>
+        </div>
+        <button class="btn-select">ВЫБРАТЬ</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN GAME SCREEN ========== -->
+<div id="screen-game" class="screen">
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="tb-left">
+      <span id="tb-flag">🇩🇪</span>
+      <span id="tb-country">ГЕРМАНИЯ</span>
+    </div>
+    <div class="tb-center">
+      <span id="tb-year">📅 1914</span>
+      <span id="tb-era">Первая Мировая Война</span>
+    </div>
+    <div class="tb-right">
+      <span id="tb-money">💰 <span id="stat-money">30</span>B</span>
+      <span id="tb-pop">👥 <span id="stat-pop">67</span>M</span>
+      <span id="tb-stab">⚖ <span id="stat-stab">60</span>%</span>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div id="game-layout">
+
+    <!-- LEFT PANEL: NAVIGATION -->
+    <div id="left-panel">
+      <nav id="main-nav">
+        <button class="nav-btn active" onclick="showTab('tab-overview')">🗺 Обзор</button>
+        <button class="nav-btn" onclick="showTab('tab-domestic')">🏛 Внутренняя политика</button>
+        <button class="nav-btn" onclick="showTab('tab-foreign')">🌍 Внешняя политика</button>
+        <button class="nav-btn" onclick="showTab('tab-military')">⚔ Армия</button>
+        <button class="nav-btn" onclick="showTab('tab-economy')">💹 Экономика</button>
+        <button class="nav-btn" onclick="showTab('tab-diplomats')">🎭 Политики</button>
+        <button class="nav-btn" onclick="showTab('tab-events')">📰 События</button>
+      </nav>
+
+      <div id="turn-panel">
+        <div class="turn-info">Ход: <span id="turn-num">1</span></div>
+        <button class="btn-turn" onclick="nextTurn()">▶ СЛЕДУЮЩИЙ ГОД</button>
+      </div>
+    </div>
+
+    <!-- CENTER: TAB CONTENT -->
+    <div id="center-panel">
+
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview" class="tab-content active">
+        <h2 class="tab-title">🗺 Обзор Державы</h2>
+        <div class="overview-grid">
+          <div class="overview-card">
+            <h3>Текущая Эпоха</h3>
+            <p id="ov-era-desc">Первая Мировая Война бушует по всей Европе. Ваша страна втянута в величайший конфликт в истории человечества.</p>
+          </div>
+          <div class="overview-card">
+            <h3>Ваш Правитель</h3>
+            <p id="ov-leader">—</p>
+            <p id="ov-leader-desc" class="small-text">—</p>
+          </div>
+          <div class="overview-card full-width">
+            <h3>📊 Показатели Страны</h3>
+            <div class="stats-bars" id="stats-bars"></div>
+          </div>
+          <div class="overview-card">
+            <h3>⚠ Текущие Кризисы</h3>
+            <ul id="crises-list"><li>Нет активных кризисов</li></ul>
+          </div>
+          <div class="overview-card">
+            <h3>🤝 Союзники</h3>
+            <ul id="allies-list"><li>Нет союзников</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOMESTIC TAB -->
+      <div id="tab-domestic" class="tab-content">
+        <h2 class="tab-title">🏛 Внутренняя Политика</h2>
+        <div class="policy-grid">
+
+          <div class="policy-section">
+            <h3>👨‍👩‍👧 Народ и Общество</h3>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Уровень жизни</span>
+                <span class="pi-val" id="dom-living">50%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-good" onclick="domAction('living',10,-5,'Повысили уровень жизни (+10 Нар, -5💰)')">↑ Улучшить (-5💰)</button>
+                <button class="btn-sm btn-bad" onclick="domAction('living',-10,5,'Урезали соцрасходы (-10 Нар, +5💰)')">↓ Урезать (+5💰)</button>
+              </div>
+            </div>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Пропаганда</span>
+                <span class="pi-val" id="dom-propaganda">30%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-good" onclick="domAction('propaganda',15,-8,'Запустили пропаганду (+15 Стаб)')">↑ Усилить (-8💰)</button>
+                <button class="btn-sm btn-bad" onclick="domAction('propaganda',-10,0,'Ослабили контроль СМИ')">↓ Ослабить</button>
+              </div>
+            </div>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Репрессии</span>
+                <span class="pi-val" id="dom-repression">0%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-bad" onclick="domAction('repression',20,-5,'Усилили репрессии (+20 Репр, -5 Нар, +Стаб)')">↑ Усилить (-5💰)</button>
+                <button class="btn-sm btn-good" onclick="domAction('repression',-15,0,'Ослабили репрессии (+Нар, -Стаб)')">↓ Ослабить</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="policy-section">
+            <h3>🏛 Государственное Управление</h3>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Форма правления</span>
+                <span class="pi-val" id="dom-gov">Республика</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-neutral" onclick="changeGov()">⚙ Изменить</button>
+              </div>
+            </div>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Коррупция</span>
+                <span class="pi-val" id="dom-corruption">40%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-good" onclick="domAction('corruption',-15,-10,'Антикоррупционная кампания (-15 Корр)')">↓ Бороться (-10💰)</button>
+                <button class="btn-sm btn-bad" onclick="domAction('corruption',10,8,'Коррупция процветает (+10 Корр, +8💰 незак.)')">↑ Игнорировать</button>
+              </div>
+            </div>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Образование</span>
+                <span class="pi-val" id="dom-education">40%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-good" onclick="domAction('education',10,-8,'Реформа образования (+10 Обр, -8💰)')">↑ Развить (-8💰)</button>
+                <button class="btn-sm btn-bad" onclick="domAction('education',-10,4,'Урезали образование')">↓ Урезать (+4💰)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="policy-section">
+            <h3>🔐 Политические Свободы</h3>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Свобода слова</span>
+                <span class="pi-val" id="dom-freedom">60%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-good" onclick="domAction('freedom',15,-3,'Расширили свободу слова')">↑ Расширить</button>
+                <button class="btn-sm btn-bad" onclick="domAction('freedom',-20,0,'Цензура введена (-20 Св, +Стаб)')">↓ Цензура</button>
+              </div>
+            </div>
+            <div class="policy-item">
+              <div class="pi-info">
+                <span class="pi-name">Права меньшинств</span>
+                <span class="pi-val" id="dom-rights">50%</span>
+              </div>
+              <div class="pi-actions">
+                <button class="btn-sm btn-good" onclick="domAction('rights',15,-5,'Расширили права меньшинств')">↑ Улучшить</button>
+                <button class="btn-sm btn-bad" onclick="domAction('rights',-25,0,'Ввели дискриминацию (-Репут, -Прав)')">↓ Ограничить</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div id="domestic-log" class="action-log"></div>
+      </div>
+
+      <!-- FOREIGN TAB -->
+      <div id="tab-foreign" class="tab-content">
+        <h2 class="tab-title">🌍 Внешняя Политика</h2>
+        <div id="relations-grid" class="relations-grid"></div>
+        <div id="foreign-log" class="action-log"></div>
+      </div>
+
+      <!-- MILITARY TAB -->
+      <div id="tab-military" class="tab-content">
+        <h2 class="tab-title">⚔ Вооружённые Силы</h2>
+        <div class="mil-grid">
+          <div class="mil-card">
+            <h3>🪖 Армия</h3>
+            <div class="mil-stat">Размер: <strong id="mil-size">500К</strong></div>
+            <div class="mil-stat">Оснащение: <strong id="mil-equip">40%</strong></div>
+            <div class="mil-stat">Боевой дух: <strong id="mil-morale">60%</strong></div>
+            <div class="mil-actions">
+              <button class="btn-sm btn-good" onclick="milAction('army','recruit')">+ Призыв (-10💰, +100К солдат)</button>
+              <button class="btn-sm btn-good" onclick="milAction('army','equip')">+ Вооружить (-15💰, +Оснащение)</button>
+              <button class="btn-sm btn-bad" onclick="milAction('army','demobilize')">− Демобилизация (+5💰)</button>
+            </div>
+          </div>
+          <div class="mil-card">
+            <h3>✈ Авиация</h3>
+            <div class="mil-stat">Самолётов: <strong id="mil-planes">0</strong></div>
+            <div class="mil-stat">Технологии: <strong id="mil-avtech">0%</strong></div>
+            <div class="mil-actions">
+              <button class="btn-sm btn-good" onclick="milAction('air','build')">+ Построить самолёты (-20💰)</button>
+              <button class="btn-sm btn-good" onclick="milAction('air','tech')">+ R&D технологий (-15💰)</button>
+            </div>
+          </div>
+          <div class="mil-card">
+            <h3>⚓ Флот</h3>
+            <div class="mil-stat">Кораблей: <strong id="mil-ships">0</strong></div>
+            <div class="mil-stat">Подводных лодок: <strong id="mil-subs">0</strong></div>
+            <div class="mil-actions">
+              <button class="btn-sm btn-good" onclick="milAction('navy','ships')">+ Построить корабли (-25💰)</button>
+              <button class="btn-sm btn-good" onclick="milAction('navy','subs')">+ Подлодки (-18💰)</button>
+            </div>
+          </div>
+          <div class="mil-card">
+            <h3>🔬 Военные технологии</h3>
+            <div class="mil-stat">Общий уровень: <strong id="mil-tech">15%</strong></div>
+            <div class="mil-stat">Ядерная программа: <strong id="mil-nuclear">❌</strong></div>
+            <div class="mil-actions">
+              <button class="btn-sm btn-good" onclick="milAction('tech','research')">+ Исследования (-20💰)</button>
+              <button class="btn-sm btn-neutral" id="btn-nuclear" onclick="milAction('tech','nuclear')" style="display:none">☢ Атомный проект (-50💰)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="war-section">
+          <h3>⚔ Военные Действия</h3>
+          <div id="war-status">
+            <p id="war-info">Вы не участвуете в войне.</p>
+            <div id="war-options"></div>
+          </div>
+        </div>
+        <div id="military-log" class="action-log"></div>
+      </div>
+
+      <!-- ECONOMY TAB -->
+      <div id="tab-economy" class="tab-content">
+        <h2 class="tab-title">💹 Экономика</h2>
+        <div class="eco-dashboard">
+          <div class="eco-card">
+            <div class="eco-icon">💰</div>
+            <div class="eco-label">Казна</div>
+            <div class="eco-val" id="eco-money">30B</div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-icon">📈</div>
+            <div class="eco-label">ВВП</div>
+            <div class="eco-val" id="eco-gdp">120B</div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-icon">🏭</div>
+            <div class="eco-label">Промышленность</div>
+            <div class="eco-val" id="eco-industry">65%</div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-icon">📉</div>
+            <div class="eco-label">Инфляция</div>
+            <div class="eco-val" id="eco-inflation">5%</div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-icon">👷</div>
+            <div class="eco-label">Безработица</div>
+            <div class="eco-val" id="eco-unemployment">12%</div>
+          </div>
+          <div class="eco-card">
+            <div class="eco-icon">🌾</div>
+            <div class="eco-label">С/Х</div>
+            <div class="eco-val" id="eco-agriculture">50%</div>
+          </div>
+        </div>
+
+        <div class="eco-actions">
+          <h3>Экономические Решения</h3>
+          <div class="eco-act-grid">
+            <button class="btn-eco" onclick="ecoAction('industry')">🏭 Развить промышленность (-15💰)</button>
+            <button class="btn-eco" onclick="ecoAction('tax_high')">💸 Повысить налоги (+15💰, -Нар)</button>
+            <button class="btn-eco" onclick="ecoAction('tax_low')">💎 Снизить налоги (-10💰, +Нар)</button>
+            <button class="btn-eco" onclick="ecoAction('agriculture')">🌾 Аграрная реформа (-12💰)</button>
+            <button class="btn-eco" onclick="ecoAction('trade')">🚢 Торговые договоры (+20💰)</button>
+            <button class="btn-eco" onclick="ecoAction('print_money')">🖨 Напечатать деньги (+30💰, +Инфл)</button>
+            <button class="btn-eco" onclick="ecoAction('privatize')">🏢 Приватизация (+25💰, -Гос.контроль)</button>
+            <button class="btn-eco" onclick="ecoAction('nationalize')">🏛 Национализация (-20💰, +Гос.контроль)</button>
+          </div>
+        </div>
+        <div id="economy-log" class="action-log"></div>
+      </div>
+
+      <!-- DIPLOMATS TAB (Visual Novel) -->
+      <div id="tab-diplomats" class="tab-content">
+        <h2 class="tab-title">🎭 Встречи с Политиками</h2>
+        <div id="diplomat-select" class="diplomat-select">
+          <p class="ds-hint">Выберите политика для встречи:</p>
+          <div id="diplomat-list" class="diplomat-list"></div>
+        </div>
+        <div id="vn-scene" class="vn-scene" style="display:none">
+          <div class="vn-background" id="vn-bg"></div>
+          <div class="vn-portrait-area">
+            <div class="vn-portrait" id="vn-portrait"></div>
+            <div class="vn-name-tag" id="vn-name-tag"></div>
+          </div>
+          <div class="vn-dialog-box">
+            <div class="vn-speaker" id="vn-speaker"></div>
+            <div class="vn-text" id="vn-text"></div>
+          </div>
+          <div class="vn-choices" id="vn-choices"></div>
+          <div class="vn-rel-bar">
+            <span>Отношения:</span>
+            <div class="rel-track">
+              <div class="rel-fill" id="vn-rel-fill"></div>
+            </div>
+            <span id="vn-rel-val">50</span>
+          </div>
+          <button class="btn-sm btn-neutral vn-back" onclick="closeVN()">← Назад к списку</button>
+        </div>
+      </div>
+
+      <!-- EVENTS TAB -->
+      <div id="tab-events" class="tab-content">
+        <h2 class="tab-title">📰 Хроника Событий</h2>
+        <div id="events-list" class="events-list">
+          <div class="event-entry">
+            <span class="ev-year">1914</span>
+            <span class="ev-text">Игра начата. Ваша держава входит в эпоху величайших потрясений в истории человечества.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end center-panel -->
+
+    <!-- RIGHT PANEL: STATUS -->
+    <div id="right-panel">
+      <h3 class="rp-title">📊 Состояние</h3>
+
+      <div class="stat-group">
+        <div class="stat-row">
+          <span>🏭 Промышленность</span>
+          <div class="mini-bar"><div class="mini-fill" id="rs-industry"></div></div>
+          <span id="rsv-industry">65</span>
+        </div>
+        <div class="stat-row">
+          <span>⚔ Армия</span>
+          <div class="mini-bar"><div class="mini-fill" id="rs-army"></div></div>
+          <span id="rsv-army">40</span>
+        </div>
+        <div class="stat-row">
+          <span>😊 Нар. Счастье</span>
+          <div class="mini-bar"><div class="mini-fill" id="rs-happiness"></div></div>
+          <span id="rsv-happiness">50</span>
+        </div>
+        <div class="stat-row">
+          <span>⚖ Стабильность</span>
+          <div class="mini-bar"><div class="mini-fill" id="rs-stability"></div></div>
+          <span id="rsv-stability">60</span>
+        </div>
+        <div class="stat-row">
+          <span>🌍 Репутация</span>
+          <div class="mini-bar"><div class="mini-fill" id="rs-reputation"></div></div>
+          <span id="rsv-reputation">50</span>
+        </div>
+        <div class="stat-row">
+          <span>📚 Образование</span>
+          <div class="mini-bar"><div class="mini-fill" id="rs-education"></div></div>
+          <span id="rsv-education">40</span>
+        </div>
+      </div>
+
+      <div class="rp-section">
+        <h4>🔔 Уведомления</h4>
+        <div id="notifications" class="notifications"></div>
+      </div>
+
+      <div class="rp-section">
+        <h4>🏅 Достижения</h4>
+        <div id="achievements" class="achievements">Нет достижений</div>
+      </div>
+    </div>
+
+  </div><!-- end game-layout -->
+
+</div><!-- end screen-game -->
+
+<!-- ========== MODAL ========== -->
+<div id="modal-overlay" class="modal-overlay" style="display:none" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 id="modal-title">Заголовок</h3>
+    <div id="modal-body">Текст</div>
+    <div id="modal-choices" class="modal-choices"></div>
+    <button class="btn-sm btn-neutral" onclick="closeModal()" style="margin-top:12px">Закрыть</button>
+  </div>
+</div>
+
+<!-- ========== NOTIFICATION TOAST ========== -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
